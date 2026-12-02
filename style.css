@@ -13,3 +13,16 @@ dialog{border:1px solid #454e59;background:#1c222b;color:var(--text);border-radi
 .job-actions button{min-height:42px}.primary{font-size:15px}.tool-tabs strong{font-size:16px}
 @media(max-width:680px){.connection-button{font-size:12px}.tool-tabs strong{font-size:14px}.tool-tabs small{font-size:11px}.connection-banner .text-button{font-size:12px}.scale-option{flex-direction:column;align-items:flex-start;gap:7px}.scale-option strong{font-size:13px}.scale-option small{font-size:11px}.model-details summary span{font-size:11px}.job-actions button{font-size:12px}.subtitle{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+@media (max-width: 680px) {
+  /* Long filenames in the history must not widen the shared workspace. */
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .tool-tabs, .scale-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tool-tabs strong { white-space: normal; }
+  .tool-icon { flex-shrink: 0; }
+  .section-heading { flex-wrap: wrap; }
+  .output-summary > div { min-width: 0; }
+  .output-summary strong, .job-message, .preview-dialog h2 { overflow-wrap: anywhere; }
+  .job-actions { flex-wrap: wrap; }
+  .preview-dialog .primary { min-width: 0; }
+}
