@@ -1,8 +1,11 @@
 const $=id=>document.getElementById(id);
 const endpoint=$('endpoint'),code=$('code'),notice=$('notice');
-endpoint.value=localStorage.getItem('clipready-endpoint')||window.CLIPREADY_API||(location.hostname==='127.0.0.1'?location.origin:'');
+const linkedPC=new URLSearchParams(location.hash.slice(1)).get('pc');
+const validLinkedPC=linkedPC&&/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(linkedPC)?linkedPC:'';
+endpoint.value=validLinkedPC||localStorage.getItem('clipready-endpoint')||window.CLIPREADY_API||(location.hostname==='127.0.0.1'?location.origin:'');
+if(validLinkedPC&&validLinkedPC!==localStorage.getItem('clipready-endpoint'))sessionStorage.removeItem('clipready-session');
 let base='',session=sessionStorage.getItem('clipready-session')||'',available=false,busy=false,uploading=false,selected=null,previewURL=null;
-function setBase(){const u=new URL(endpoint.value);if(u.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(u.hostname))throw Error('Gunakan alamat HTTPS dari launcher.');base=u.origin;}
+function setBase(){const u=new URL(endpoint.value);if(u.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(u.hostname))throw Error('Gunakan alamat HTTPS dari launcher.');if(base&&base!==u.origin){session='';sessionStorage.removeItem('clipready-session');}base=u.origin;}
 try{setBase();}catch{}
 async function api(route,opts={}){const r=await fetch(base+route,{...opts,headers:{'X-ClipReady':'1',...(session?{Authorization:'Bearer '+session}:{}),...opts.headers},signal:AbortSignal.timeout(20000)});const data=await r.json();if(!r.ok){if(r.status===401){session='';sessionStorage.removeItem('clipready-session');$('connect').hidden=false;}throw Error(data.error||'Koneksi gagal.');}return data;}
 function controls(){$('file').disabled=!available||busy||uploading;$('start').disabled=!available||busy||uploading||!selected;}
