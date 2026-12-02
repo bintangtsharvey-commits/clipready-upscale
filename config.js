@@ -1,2 +1,2 @@
-// Public connection address only. Never place access codes or tokens here.
-window.CLIPREADY_API = '';
+// Alamat penghubung publik. PIN dan token tidak boleh ditaruh di sini.
+window.CLIPREADY_API = "https://loads-enemies-advances-ordinance.trycloudflare.com";
