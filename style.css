@@ -26,3 +26,15 @@ dialog{border:1px solid #454e59;background:#1c222b;color:var(--text);border-radi
   .job-actions { flex-wrap: wrap; }
   .preview-dialog .primary { min-width: 0; }
 }
+
+.inline-result-info { margin-bottom: 14px; overflow-wrap: anywhere; }
+#inline-name { font-size: 14px; font-weight: 600; }
+#inline-meta { margin-top: 5px; }
+#inline-status { margin-top: 8px; font-size: 13px; color: var(--muted); }
+#inline-progress { margin-top: 12px; }
+#inline-media { border: 1px solid var(--line); border-radius: 12px; min-height: 100px; max-height: none; text-align: center; }
+#inline-media img, #inline-media video { min-width: 0; max-height: min(420px, 55vh); }
+.inline-result-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.inline-result-actions:not(:has(button:not([hidden]))) { display: none; }
+#inline-result:not(:has(#inline-media[hidden])) .inline-result-actions { margin-top: 14px; }
+.inline-result-actions > button { flex: 1 1 145px; width: auto; min-width: 0; min-height: 48px; font-weight: 650; }
