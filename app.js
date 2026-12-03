@@ -6,7 +6,7 @@ let selectionVersion=0,toastTimer,previewURL=null,previewJob=null;
 const drafts={photo:null,video:null};
 const linkedPC=new URLSearchParams(location.hash.slice(1)).get('pc');
 const validLinkedPC=linkedPC&&/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(linkedPC)?linkedPC:'';
-$('endpoint').value=validLinkedPC||(location.hostname==='127.0.0.1'?location.origin:'')||localStorage.getItem('clipready-endpoint')||window.CLIPREADY_API||'';
+$('endpoint').value=validLinkedPC||(location.hostname==='127.0.0.1'?location.origin:'')||window.CLIPREADY_API||localStorage.getItem('clipready-endpoint')||'';
 let base='',session='';
 try{base=validBase($('endpoint').value);const auth=JSON.parse(localStorage.getItem('clipready-auth')||sessionStorage.getItem('clipready-auth')||'null');if(auth?.endpoint===base&&auth.expires>Date.now())session=auth.session;}catch{}
 function validBase(value){const u=new URL(value);if(u.username||u.password||(u.protocol!=='https:'&&!['127.0.0.1','localhost'].includes(u.hostname)))throw Error('Gunakan alamat HTTPS dari Koneksi-PC.txt.');return u.origin;}
